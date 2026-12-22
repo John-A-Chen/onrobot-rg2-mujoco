@@ -2,6 +2,8 @@
 
 Standalone MuJoCo models for an OnRobot RG2 gripper mounted on a Universal Robots UR3e arm.
 
+The gripper meshes and ROS 2 description are [Tony Le's](https://github.com/tonydle/OnRobot_ROS2_Description), and the arm's are [Universal Robots'](https://github.com/UniversalRobots/Universal_Robots_ROS2_Description). This repository is the MuJoCo (MJCF) version of the two put together.
+
 The goal of this repository is to keep a clean MJCF package that can be opened directly in MuJoCo, while still tracing mesh and frame data back to the ROS 2 description packages it came from.
 
 ## Why
