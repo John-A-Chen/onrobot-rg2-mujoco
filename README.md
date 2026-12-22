@@ -6,7 +6,7 @@ The goal of this repository is to keep a clean MJCF package that can be opened d
 
 ## Why
 
-I had a UR3e and an RG2 gripper in ROS 2 and wanted the pair as one small model that opens straight in MuJoCo, to try things quickly and for fun.
+I wanted the UR3e and RG2 from my ROS 2 work as one small model that opens straight in MuJoCo, so I could try things quickly, mostly for fun.
 
 ## Demo
 
