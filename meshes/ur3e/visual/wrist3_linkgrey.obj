@@ -1,6 +1,4 @@
 # https://github.com/mikedh/trimesh
-mtllib material.mtl
-usemtl material_0
 v -0.02236210 0.08364726 0.01840533
 v -0.02233801 0.08304725 0.01855255
 v -0.01838648 0.08364727 0.02240642

@@ -20,6 +20,8 @@ PLACE = np.array([0.18, -0.30, 0.02])
 
 model = mujoco.MjModel.from_xml_path(str(ROOT / "scene.xml"))
 model.vis.global_.offwidth, model.vis.global_.offheight = 1280, 720
+model.vis.headlight.ambient[:] = 0.45
+model.vis.headlight.diffuse[:] = 0.55
 data = mujoco.MjData(model)
 mujoco.mj_resetDataKeyframe(model, data, 0)
 mujoco.mj_forward(model, data)
@@ -51,8 +53,8 @@ def inverse_kinematics(target, start):
 
 renderer = mujoco.Renderer(model, 720, 1280) if RECORD else None
 camera = mujoco.MjvCamera()
-camera.lookat[:] = (0.05, -0.25, 0.22)
-camera.distance, camera.azimuth, camera.elevation = 1.3, 55, -18
+camera.lookat[:] = (0.05, -0.24, 0.2)
+camera.distance, camera.azimuth, camera.elevation = 1.05, 55, -18
 frames, viewer = [], None
 
 

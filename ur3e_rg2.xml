@@ -2,7 +2,10 @@
   <compiler angle="radian" autolimits="true"/>
 
   <asset>
-    <material name="ur_grey" rgba="0.68 0.68 0.66 1"/>
+    <material name="ur_urblue" rgba="0.49 0.68 0.80 1" specular="0.4" shininess="0.5"/>
+    <material name="ur_linkgrey" rgba="0.82 0.82 0.82 1" specular="0.4" shininess="0.5"/>
+    <material name="ur_jointgrey" rgba="0.28 0.28 0.28 1" specular="0.4" shininess="0.5"/>
+    <material name="ur_black" rgba="0.04 0.04 0.04 1" specular="0.4" shininess="0.5"/>
     <material name="rg2_silver" rgba="0.72 0.72 0.70 1"/>
     <material name="rg2_dark" rgba="0.05 0.05 0.05 1"/>
 
@@ -14,13 +17,26 @@
     <mesh name="ur3e_wrist2_collision" file="external/Universal_Robots_ROS2_Description/meshes/ur3e/collision/wrist2.stl"/>
     <mesh name="ur3e_wrist3_collision" file="external/Universal_Robots_ROS2_Description/meshes/ur3e/collision/wrist3.stl"/>
 
-    <mesh name="ur3e_base_visual" file="meshes/ur3e/visual/base.obj"/>
-    <mesh name="ur3e_shoulder_visual" file="meshes/ur3e/visual/shoulder.obj"/>
-    <mesh name="ur3e_upperarm_visual" file="meshes/ur3e/visual/upperarm.obj"/>
-    <mesh name="ur3e_forearm_visual" file="meshes/ur3e/visual/forearm.obj"/>
-    <mesh name="ur3e_wrist1_visual" file="meshes/ur3e/visual/wrist1.obj"/>
-    <mesh name="ur3e_wrist2_visual" file="meshes/ur3e/visual/wrist2.obj"/>
-    <mesh name="ur3e_wrist3_visual" file="meshes/ur3e/visual/wrist3.obj"/>
+    <mesh name="ur3e_base_black" file="meshes/ur3e/visual/base_black.obj"/>
+    <mesh name="ur3e_base_jointgrey" file="meshes/ur3e/visual/base_jointgrey.obj"/>
+    <mesh name="ur3e_shoulder_black" file="meshes/ur3e/visual/shoulder_black.obj"/>
+    <mesh name="ur3e_shoulder_jointgrey" file="meshes/ur3e/visual/shoulder_jointgrey.obj"/>
+    <mesh name="ur3e_shoulder_urblue" file="meshes/ur3e/visual/shoulder_urblue.obj"/>
+    <mesh name="ur3e_upperarm_black" file="meshes/ur3e/visual/upperarm_black.obj"/>
+    <mesh name="ur3e_upperarm_jointgrey" file="meshes/ur3e/visual/upperarm_jointgrey.obj"/>
+    <mesh name="ur3e_upperarm_linkgrey" file="meshes/ur3e/visual/upperarm_linkgrey.obj"/>
+    <mesh name="ur3e_upperarm_urblue" file="meshes/ur3e/visual/upperarm_urblue.obj"/>
+    <mesh name="ur3e_forearm_black" file="meshes/ur3e/visual/forearm_black.obj"/>
+    <mesh name="ur3e_forearm_jointgrey" file="meshes/ur3e/visual/forearm_jointgrey.obj"/>
+    <mesh name="ur3e_forearm_linkgrey" file="meshes/ur3e/visual/forearm_linkgrey.obj"/>
+    <mesh name="ur3e_forearm_urblue" file="meshes/ur3e/visual/forearm_urblue.obj"/>
+    <mesh name="ur3e_wrist1_black" file="meshes/ur3e/visual/wrist1_black.obj"/>
+    <mesh name="ur3e_wrist1_jointgrey" file="meshes/ur3e/visual/wrist1_jointgrey.obj"/>
+    <mesh name="ur3e_wrist1_urblue" file="meshes/ur3e/visual/wrist1_urblue.obj"/>
+    <mesh name="ur3e_wrist2_black" file="meshes/ur3e/visual/wrist2_black.obj"/>
+    <mesh name="ur3e_wrist2_jointgrey" file="meshes/ur3e/visual/wrist2_jointgrey.obj"/>
+    <mesh name="ur3e_wrist2_urblue" file="meshes/ur3e/visual/wrist2_urblue.obj"/>
+    <mesh name="ur3e_wrist3_linkgrey" file="meshes/ur3e/visual/wrist3_linkgrey.obj"/>
 
     <mesh name="rg2_base_link_collision" file="external/OnRobot_ROS2_Description/meshes/rg2/collision/base_link.stl"/>
     <mesh name="rg2_outer_knuckle_collision" file="external/OnRobot_ROS2_Description/meshes/rg2/collision/outer_knuckle.stl"/>
@@ -40,7 +56,7 @@
       <geom type="mesh" group="3" contype="1" conaffinity="1" friction="0.8 0.01 0.001" rgba="0.1 0.4 1 0.25"/>
     </default>
     <default class="ur_visual">
-      <geom type="mesh" group="1" contype="0" conaffinity="0" material="ur_grey"/>
+      <geom type="mesh" group="1" contype="0" conaffinity="0"/>
     </default>
     <default class="rg2_visual">
       <geom type="mesh" group="1" contype="0" conaffinity="0"/>
@@ -61,46 +77,59 @@
     <body name="base_link" quat="0 0 0 1">
       <body name="base_link_inertia" quat="0 0 0 1">
         <inertial pos="0 0 0" mass="2.0" diaginertia="0.003 0.003 0.0056"/>
-        <geom name="base_visual" mesh="ur3e_base_visual" quat="0 0 0 1" class="ur_visual"/>
+        <geom name="base_black" mesh="ur3e_base_black" quat="0 0 0 1" material="ur_black" class="ur_visual"/>
+        <geom name="base_jointgrey" mesh="ur3e_base_jointgrey" quat="0 0 0 1" material="ur_jointgrey" class="ur_visual"/>
         <geom name="base_collision" mesh="ur3e_base_collision" quat="0 0 0 1" class="ur_collision"/>
 
         <body name="shoulder_link" pos="0 0 0.15185">
           <joint name="shoulder_pan_joint" axis="0 0 1" range="-6.2832 6.2832"/>
           <inertial pos="0 0 -0.02" euler="1.570796326794897 0 0" mass="1.98"
                     diaginertia="0.0027657 0.0021501 0.0025626"/>
-          <geom name="shoulder_visual" mesh="ur3e_shoulder_visual" quat="0 0 0 1" class="ur_visual"/>
+          <geom name="shoulder_black" mesh="ur3e_shoulder_black" quat="0 0 0 1" material="ur_black" class="ur_visual"/>
+          <geom name="shoulder_jointgrey" mesh="ur3e_shoulder_jointgrey" quat="0 0 0 1" material="ur_jointgrey" class="ur_visual"/>
+          <geom name="shoulder_urblue" mesh="ur3e_shoulder_urblue" quat="0 0 0 1" material="ur_urblue" class="ur_visual"/>
           <geom name="shoulder_collision" mesh="ur3e_shoulder_collision" quat="0 0 0 1" class="ur_collision"/>
 
           <body name="upper_arm_link" quat="0.707107 0.707107 0 0">
             <joint name="shoulder_lift_joint" axis="0 0 1" range="-6.2832 6.2832"/>
             <inertial pos="-0.11355 0 0.1157" mass="3.4445" diaginertia="0.0042623 0.0460284 0.0448947"/>
-            <geom name="upperarm_visual" mesh="ur3e_upperarm_visual" pos="0 0 0.120" quat="0.5 0.5 -0.5 -0.5" class="ur_visual"/>
+            <geom name="upperarm_black" mesh="ur3e_upperarm_black" pos="0 0 0.120" quat="0.5 0.5 -0.5 -0.5" material="ur_black" class="ur_visual"/>
+            <geom name="upperarm_jointgrey" mesh="ur3e_upperarm_jointgrey" pos="0 0 0.120" quat="0.5 0.5 -0.5 -0.5" material="ur_jointgrey" class="ur_visual"/>
+            <geom name="upperarm_linkgrey" mesh="ur3e_upperarm_linkgrey" pos="0 0 0.120" quat="0.5 0.5 -0.5 -0.5" material="ur_linkgrey" class="ur_visual"/>
+            <geom name="upperarm_urblue" mesh="ur3e_upperarm_urblue" pos="0 0 0.120" quat="0.5 0.5 -0.5 -0.5" material="ur_urblue" class="ur_visual"/>
             <geom name="upperarm_collision" mesh="ur3e_upperarm_collision" pos="0 0 0.120" quat="0.5 0.5 -0.5 -0.5" class="ur_collision"/>
 
             <body name="forearm_link" pos="-0.24355 0 0">
               <joint name="elbow_joint" axis="0 0 1" range="-6.2832 6.2832"/>
               <inertial pos="-0.1632 0 0.0238" mass="1.437" diaginertia="0.0010511 0.0113396 0.0110895"/>
-              <geom name="forearm_visual" mesh="ur3e_forearm_visual" pos="0 0 0.027" quat="0.5 0.5 -0.5 -0.5" class="ur_visual"/>
+              <geom name="forearm_black" mesh="ur3e_forearm_black" pos="0 0 0.027" quat="0.5 0.5 -0.5 -0.5" material="ur_black" class="ur_visual"/>
+              <geom name="forearm_jointgrey" mesh="ur3e_forearm_jointgrey" pos="0 0 0.027" quat="0.5 0.5 -0.5 -0.5" material="ur_jointgrey" class="ur_visual"/>
+              <geom name="forearm_linkgrey" mesh="ur3e_forearm_linkgrey" pos="0 0 0.027" quat="0.5 0.5 -0.5 -0.5" material="ur_linkgrey" class="ur_visual"/>
+              <geom name="forearm_urblue" mesh="ur3e_forearm_urblue" pos="0 0 0.027" quat="0.5 0.5 -0.5 -0.5" material="ur_urblue" class="ur_visual"/>
               <geom name="forearm_collision" mesh="ur3e_forearm_collision" pos="0 0 0.027" quat="0.5 0.5 -0.5 -0.5" class="ur_collision"/>
 
               <body name="wrist_1_link" pos="-0.2132 0 0.13105">
                 <joint name="wrist_1_joint" axis="0 0 1" range="-6.2832 6.2832"/>
                 <inertial pos="0 -0.01 0" euler="1.570796326794897 0 0" mass="0.871"
                           diaginertia="0.0008174 0.0006844 0.0005497"/>
-                <geom name="wrist1_visual" mesh="ur3e_wrist1_visual" pos="0 0 -0.104" quat="0.707107 0.707107 0 0" class="ur_visual"/>
+                <geom name="wrist1_black" mesh="ur3e_wrist1_black" pos="0 0 -0.104" quat="0.707107 0.707107 0 0" material="ur_black" class="ur_visual"/>
+                <geom name="wrist1_jointgrey" mesh="ur3e_wrist1_jointgrey" pos="0 0 -0.104" quat="0.707107 0.707107 0 0" material="ur_jointgrey" class="ur_visual"/>
+                <geom name="wrist1_urblue" mesh="ur3e_wrist1_urblue" pos="0 0 -0.104" quat="0.707107 0.707107 0 0" material="ur_urblue" class="ur_visual"/>
                 <geom name="wrist1_collision" mesh="ur3e_wrist1_collision" pos="0 0 -0.104" quat="0.707107 0.707107 0 0" class="ur_collision"/>
 
                 <body name="wrist_2_link" pos="0 -0.08535 0" quat="0.707107 0.707107 0 0">
                   <joint name="wrist_2_joint" axis="0 0 1" range="-6.2832 6.2832"/>
                   <inertial pos="0 0.01 0" euler="-1.570796326794897 0 0" mass="0.805"
                             diaginertia="0.0006059 0.0005837 0.0003831"/>
-                  <geom name="wrist2_visual" mesh="ur3e_wrist2_visual" pos="0 0 -0.08535" quat="1 0 0 0" class="ur_visual"/>
+                  <geom name="wrist2_black" mesh="ur3e_wrist2_black" pos="0 0 -0.08535" quat="1 0 0 0" material="ur_black" class="ur_visual"/>
+                  <geom name="wrist2_jointgrey" mesh="ur3e_wrist2_jointgrey" pos="0 0 -0.08535" quat="1 0 0 0" material="ur_jointgrey" class="ur_visual"/>
+                  <geom name="wrist2_urblue" mesh="ur3e_wrist2_urblue" pos="0 0 -0.08535" quat="1 0 0 0" material="ur_urblue" class="ur_visual"/>
                   <geom name="wrist2_collision" mesh="ur3e_wrist2_collision" pos="0 0 -0.08535" quat="1 0 0 0" class="ur_collision"/>
 
                   <body name="wrist_3_link" pos="0 0.0921 0" quat="0.707107 -0.707107 0 0">
                     <joint name="wrist_3_joint" axis="0 0 1" range="-6.2832 6.2832"/>
                     <inertial pos="0 0 -0.02" mass="0.261" diaginertia="0.0001080 0.0001086 0.0001371"/>
-                    <geom name="wrist3_visual" mesh="ur3e_wrist3_visual" pos="0 0 -0.0921" quat="0.707107 0.707107 0 0" class="ur_visual"/>
+                    <geom name="wrist3_linkgrey" mesh="ur3e_wrist3_linkgrey" pos="0 0 -0.0921" quat="0.707107 0.707107 0 0" material="ur_linkgrey" class="ur_visual"/>
                     <geom name="wrist3_collision" mesh="ur3e_wrist3_collision" pos="0 0 -0.0921" quat="0.707107 0.707107 0 0" class="ur_collision"/>
 
                     <body name="ft_frame" quat="0 1 0 0"/>

@@ -21,32 +21,32 @@ UR_VISUAL_OUTPUT = ROOT / "meshes" / "ur3e" / "visual"
 MESH_NAMES = ("base", "shoulder", "upperarm", "forearm", "wrist1", "wrist2", "wrist3")
 
 
-def _as_mesh(loaded: trimesh.Trimesh | trimesh.Scene) -> trimesh.Trimesh:
-    if isinstance(loaded, trimesh.Trimesh):
-        return loaded
-    if not isinstance(loaded, trimesh.Scene):
-        raise TypeError(f"Unsupported mesh type: {type(loaded)!r}")
+# the colours used in the official UR meshes
+COLOURS = {"urblue": (125, 173, 204), "linkgrey": (209, 209, 209), "jointgrey": (71, 71, 71), "black": (8, 8, 8)}
 
-    meshes = []
-    for node_name in loaded.graph.nodes_geometry:
-        transform, geometry_name = loaded.graph[node_name]
-        mesh = loaded.geometry[geometry_name].copy()
-        mesh.apply_transform(transform)
-        meshes.append(mesh)
 
-    if not meshes:
-        raise ValueError("Scene did not contain any mesh geometry")
-    return trimesh.util.concatenate(meshes)
+def _colour_name(mesh: trimesh.Trimesh) -> str:
+    rgb = mesh.visual.material.main_color[:3]
+    return min(COLOURS, key=lambda n: sum((int(a) - b) ** 2 for a, b in zip(rgb, COLOURS[n])))
 
 
 def convert_meshes() -> None:
+    """One OBJ per part and colour, because MuJoCo gives each mesh a single colour."""
     UR_VISUAL_OUTPUT.mkdir(parents=True, exist_ok=True)
     for name in MESH_NAMES:
-        source = UR_VISUAL_SOURCE / f"{name}.dae"
-        output = UR_VISUAL_OUTPUT / f"{name}.obj"
-        mesh = _as_mesh(trimesh.load(source, force="scene"))
-        mesh.export(output)
-        print(f"{source.relative_to(ROOT)} -> {output.relative_to(ROOT)}")
+        scene = trimesh.load(UR_VISUAL_SOURCE / f"{name}.dae", force="scene")
+        groups: dict[str, list[trimesh.Trimesh]] = {}
+        for node_name in scene.graph.nodes_geometry:
+            transform, geometry_name = scene.graph[node_name]
+            mesh = scene.geometry[geometry_name].copy()
+            mesh.apply_transform(transform)
+            groups.setdefault(_colour_name(mesh), []).append(mesh)
+        for colour, meshes in groups.items():
+            merged = trimesh.util.concatenate(meshes)
+            merged.visual = trimesh.visual.ColorVisuals(merged)
+            output = UR_VISUAL_OUTPUT / f"{name}_{colour}.obj"
+            merged.export(output, include_color=False, include_texture=False)
+            print(output.relative_to(ROOT))
 
 
 if __name__ == "__main__":
