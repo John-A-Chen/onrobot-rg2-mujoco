@@ -4,12 +4,30 @@ Standalone MuJoCo models for an OnRobot RG2 gripper mounted on a Universal Robot
 
 The goal of this repository is to keep a clean MJCF package that can be opened directly in MuJoCo, while still tracing mesh and frame data back to the ROS 2 description packages it came from.
 
+## Why
+
+I had a UR3e and an RG2 gripper in ROS 2 and wanted the pair as one small model that opens straight in MuJoCo, to try things quickly and for fun.
+
+## Demo
+
+![The UR3e picking up a cube and placing it](docs/media/pick-and-place.gif)
+
+```bash
+python3 code/pick_and_place.py               # watch it in the viewer
+python3 code/pick_and_place.py --record DIR  # render the GIF and stills
+```
+
+The arm solves inverse kinematics for a tool-down pose, closes on the cube, carries it and puts it down. In the recorded run the cube finished 14 mm from the target. The motion is scripted: there is no perception or learning in it.
+
+![How the model is put together](docs/media/how-it-fits.svg)
+
 ## What Is Included
 
 - `rg2.xml`: gripper-only MJCF for including the RG2 in another robot.
 - `ur3e_rg2.xml`: UR3e kinematic chain with the RG2 mounted at `tool0`, no actuators.
 - `scene.xml`: demo world with floor, light, red cube, arm/gripper actuators, and a home keyframe.
 - `demo.py`: keyboard-controlled MuJoCo passive viewer.
+- `code/pick_and_place.py`: scripted pick-and-place demo.
 - `code/check_model.py`: loads all MJCF files and prints a compact model summary.
 - `code/convert_ur_visuals.py`: regenerates MuJoCo-loadable UR3e visual OBJs from official UR Collada meshes.
 
