@@ -3,7 +3,7 @@
 Run the interactive MuJoCo viewer from the repository root:
 
 ```bash
-cd /home/john/git/onrobot-rg2-mujoco
+cd onrobot-rg2-mujoco
 git submodule update --init --recursive
 python3 -m pip install mujoco
 python3 demo.py

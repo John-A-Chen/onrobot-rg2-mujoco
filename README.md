@@ -84,7 +84,7 @@ There are no local duplicate RG2 meshes or UR3e collision meshes. Those are load
 Clone with submodules:
 
 ```bash
-git clone --recursive git@github.com:John-A-Chen/onrobot-rg2-mujoco.git
+git clone --recursive https://github.com/John-A-Chen/onrobot-rg2-mujoco.git
 cd onrobot-rg2-mujoco
 ```
 
