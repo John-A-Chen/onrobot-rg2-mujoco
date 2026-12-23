@@ -12,12 +12,15 @@ I wanted the UR3e and RG2 from my ROS 2 work as one small model that opens strai
 
 ## Pick and place
 
-![The UR3e picking up a cube, vertically and at 45 degrees](docs/media/pick-and-place.gif)
+![The UR3e picking up three cubes, straight down and at 45 degrees](docs/media/pick-and-place.gif)
+
+Three random cubes, each picked both ways and put on the yellow square. Played at 2.5 times speed.
 
 ```bash
 python3 code/pick_and_place.py                          # watch it in the viewer
 python3 code/pick_and_place.py --angle 45               # pick at 45 degrees
 python3 code/pick_and_place.py --cube -0.05 -0.32 30    # cube x, y (m) and turn (deg)
+python3 code/pick_and_place.py --record DIR             # make the clip above
 ```
 
 From Python, with `code/` on the path:
