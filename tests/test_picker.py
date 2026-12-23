@@ -17,7 +17,7 @@ def picker():
 def test_places_the_cube_close_to_the_target(picker, angle):
     result = picker.pick_and_place((0.0, -0.35, 0.0), place=(0.18, -0.30), angle_deg=angle)
     assert result.success
-    assert result.place_error < (0.005 if angle == 0 else 0.010)  # the tilted grasp is less precise
+    assert result.place_error < 0.003
 
 
 @pytest.mark.parametrize("angle", [0, 45])
@@ -54,3 +54,11 @@ def test_succeeds_across_the_table(picker, angle):
     for _ in range(12):
         pose = (rng.uniform(-0.10, 0.10), rng.uniform(-0.40, -0.28), rng.uniform(-0.8, 0.8))
         assert picker.pick_and_place(pose, angle_deg=angle).success, pose
+
+
+def test_long_swings_do_not_shake_the_cube_loose(picker):
+    """The far side of the table needs the biggest joint movements, where the cube used to slip."""
+    for x, y, yaw in ((-0.14, -0.27, 0.7), (-0.18, -0.33, -0.4), (-0.10, -0.38, 0.2)):
+        result = picker.pick_and_place((x, y, yaw), angle_deg=45)
+        assert result.success
+        assert result.place_error < 0.004

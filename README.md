@@ -14,7 +14,7 @@ I wanted the UR3e and RG2 from my ROS 2 work as one small model that opens strai
 
 ![The UR3e picking up three cubes, straight down and at 45 degrees](docs/media/pick-and-place.gif)
 
-Three random cubes, each picked both ways and put on the yellow square. Played at 2.5 times speed.
+Three random cubes, each picked both ways and put on the yellow square. Played at 3.5 times speed.
 
 ```bash
 python3 code/pick_and_place.py                          # watch it in the viewer
@@ -43,14 +43,17 @@ All numbers are from simulation, for a 4 cm, 50 g cube. "Placed" means lifted an
 | 600 random positions | Vertical | 45 degrees |
 | --- | --- | --- |
 | Reachable | 430 | 569 |
-| Placed | 430 | 564 |
-| Median distance from target | 0.8 mm | 3.7 mm |
+| Placed | 430 | 568 |
+| Median distance from target | 0.7 mm | 0.9 mm |
+| 90% are within | 1.3 mm | 2.3 mm |
 
-Straight down is the more precise grasp, but it runs out of reach about 40 cm from the base. Leaning the gripper sideways reaches further.
+Straight down is slightly more precise, but it runs out of reach about 40 cm from the base. Leaning the gripper sideways reaches further.
+
+The 45 degree grasp used to miss by 3.7 mm. The cube slipped in the fingers during long, fast swings, and shifted when it was dropped from 2 mm up. The arm now limits its joint speed while carrying (`CARRY_SPEED` in `code/picker.py`), sets the cube down on the floor and opens slowly.
 
 ![Success against position error](docs/media/position-error.png)
 
-The arm is told the cube is a set distance from where it really is, as a camera calibration error would do. This uses 200 cubes in the middle of the table. The vertical grasp still places 97% at 15 mm of error; the 45 degree grasp starts to drop beyond 6 mm.
+The arm is told the cube is a set distance from where it really is, as a camera calibration error would do. This uses 200 cubes in the middle of the table. The vertical grasp still places 97% at 15 mm of error; the 45 degree grasp starts to drop beyond 10 mm.
 
 ![How the model is put together](docs/media/how-it-fits.svg)
 

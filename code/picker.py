@@ -19,6 +19,7 @@ CUBE_HALF = 0.02
 DEFAULT_PLACE = (0.18, -0.30)
 GRASP_DEPTH = -0.004    # fingertip point along the tool from the cube centre; negative is just past it
 PLACE_TOLERANCE = 0.03
+CARRY_SPEED = 0.7       # rad/s, fastest any joint turns while holding the cube; faster and it slips in the fingers
 
 
 @dataclass
@@ -118,6 +119,9 @@ class Picker:
     def _move(self, seconds, goal_q=None, grip=None):
         """Move smoothly to goal_q (and grip) over the given time."""
         data = self.data
+        if goal_q is not None and data.ctrl[6] > OPEN:  # holding the cube
+            furthest = np.abs(goal_q - data.ctrl[:6]).max()
+            seconds = max(seconds, 1.5 * furthest / CARRY_SPEED)  # this easing peaks at 1.5 times the average speed
         start_q, start_g = data.ctrl[:6].copy(), data.ctrl[6]
         steps = int(seconds / self.model.opt.timestep)
         for k in range(steps):
@@ -152,7 +156,7 @@ class Picker:
         (frame, ready), (set_down, above) = picking, placing
         up = np.array([0.0, 0.0, 1.0])
         grasp = seen - GRASP_DEPTH * frame[:, 2]
-        release = goal - GRASP_DEPTH * set_down[:, 2] + 0.002 * up
+        release = goal - GRASP_DEPTH * set_down[:, 2]
 
         self._move(0.5)
         self._move(2.0, ready, OPEN)
@@ -163,7 +167,7 @@ class Picker:
         lifted = bool(self.data.body("red_cube").xpos[2] > 0.08)
         self._move(2.0, self.inverse_kinematics(release + 0.17 * up, set_down, above))
         self._go(release, set_down)
-        self._move(0.8, grip=OPEN)
+        self._move(2.0, grip=OPEN)  # let go gently, or the fingers nudge the cube
         self._go(release - 0.1 * set_down[:, 2], set_down)
         self._go(release - 0.1 * set_down[:, 2] + 0.05 * up, set_down, 0.5)
         self._move(0.5)

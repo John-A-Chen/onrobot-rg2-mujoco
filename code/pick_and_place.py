@@ -42,7 +42,7 @@ def random_cubes(count, seed=1):
             for _ in range(count)]
 
 
-def record(folder, count=3, width=480, height=400, fps=10, speed=2.5):
+def record(folder, count=3, width=480, height=400, fps=10, speed=3.5):
     """Both grasps side by side, one cube after another. Every run starts from a fresh reset."""
     from matplotlib.font_manager import findfont
     from PIL import Image, ImageDraw, ImageFont
