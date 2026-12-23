@@ -10,16 +10,44 @@ The goal of this repository is to keep a clean MJCF package that can be opened d
 
 I wanted the UR3e and RG2 from my ROS 2 work as one small model that opens straight in MuJoCo, so I could try things quickly, mostly for fun.
 
-## Demo
+## Pick and place
 
-![The UR3e picking up a cube and placing it](docs/media/pick-and-place.gif)
+![The UR3e picking up a cube, vertically and at 45 degrees](docs/media/pick-and-place.gif)
 
 ```bash
-python3 code/pick_and_place.py               # watch it in the viewer
-python3 code/pick_and_place.py --record DIR  # render the GIF and stills
+python3 code/pick_and_place.py                          # watch it in the viewer
+python3 code/pick_and_place.py --angle 45               # pick at 45 degrees
+python3 code/pick_and_place.py --cube -0.05 -0.32 30    # cube x, y (m) and turn (deg)
 ```
 
-The arm solves inverse kinematics for a tool-down pose, closes on the cube, carries it and puts it down. In the recorded run the cube finished 14 mm from the target. The motion is scripted: there is no perception or learning in it.
+From Python, with `code/` on the path:
+
+```python
+from picker import Picker
+
+result = Picker().pick_and_place((0.05, -0.33, 0.3), place=(0.18, -0.30), angle_deg=45)
+print(result.success, result.place_error)
+```
+
+The motion is scripted: inverse kinematics to a few waypoints, with gravity compensation as a real UR controller applies it. There is no perception or learning in it. The cube pose is given to the arm.
+
+## How well it works
+
+All numbers are from simulation, for a 4 cm, 50 g cube. "Placed" means lifted and left within 30 mm of the target. To reproduce them: `python3 code/benchmark.py`. The raw results are in [docs/results](docs/results).
+
+![Where each grasp angle works](docs/media/where-it-works.png)
+
+| 600 random positions | Vertical | 45 degrees |
+| --- | --- | --- |
+| Reachable | 430 | 569 |
+| Placed | 430 | 564 |
+| Median distance from target | 0.8 mm | 3.7 mm |
+
+Straight down is the more precise grasp, but it runs out of reach about 40 cm from the base. Leaning the gripper sideways reaches further.
+
+![Success against position error](docs/media/position-error.png)
+
+The arm is told the cube is a set distance from where it really is, as a camera calibration error would do. This uses 200 cubes in the middle of the table. The vertical grasp still places 97% at 15 mm of error; the 45 degree grasp starts to drop beyond 6 mm.
 
 ![How the model is put together](docs/media/how-it-fits.svg)
 
@@ -60,9 +88,14 @@ The UR3e frame rotations were matched against the ROS 2 URDF/MuJoCo-generated mo
 │   └── ur3e_rg2/README.md
 ├── code/
 │   ├── check_model.py
+│   ├── benchmark.py
 │   ├── convert_ur_visuals.py
-│   └── demo.py
+│   ├── demo.py
+│   ├── pick_and_place.py
+│   └── picker.py
 ├── docs/
+│   ├── media/
+│   ├── results/
 │   └── examples/
 │       ├── model_usage.md
 │       └── quick_start.md
@@ -99,6 +132,14 @@ Install Python dependencies:
 ```bash
 python3 -m pip install mujoco
 ```
+
+For the benchmark graphs and GIF recording:
+
+```bash
+python3 -m pip install numpy matplotlib pillow
+```
+
+Tests: `python3 -m pytest tests`
 
 Only needed if regenerating UR3e visual OBJ meshes:
 
