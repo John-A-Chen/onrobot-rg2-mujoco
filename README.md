@@ -58,6 +58,9 @@ The arm is told the cube is a set distance from where it really is, as a camera 
 - `scene.xml`: demo world with floor, light, red cube, arm/gripper actuators, and a home keyframe.
 - `demo.py`: keyboard-controlled MuJoCo passive viewer.
 - `code/pick_and_place.py`: scripted pick-and-place demo.
+- `code/picker.py`: the `Picker` class behind it, for your own scripts.
+- `code/benchmark.py`: measures where each grasp works and how much position error it takes.
+- `tests/`: checks for the picker.
 - `code/check_model.py`: loads all MJCF files and prints a compact model summary.
 - `code/convert_ur_visuals.py`: regenerates MuJoCo-loadable UR3e visual OBJs from official UR Collada meshes.
 
@@ -139,7 +142,7 @@ For the benchmark graphs and GIF recording:
 python3 -m pip install numpy matplotlib pillow
 ```
 
-Tests: `python3 -m pytest tests`
+Tests: `python3 -m pip install pytest`, then `python3 -m pytest tests`
 
 Only needed if regenerating UR3e visual OBJ meshes:
 
