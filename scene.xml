@@ -2,7 +2,7 @@
   <include file="ur3e_rg2.xml"/>
 
   <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast"
-          cone="elliptic" impratio="10"/>
+          cone="elliptic" impratio="10" noslip_iterations="3"/>
 
   <asset>
     <material name="floor_mat" rgba="0.35 0.37 0.39 1"/>
